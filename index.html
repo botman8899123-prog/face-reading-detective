@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎮 Face Reading Detective</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Volume Control -->
+    <div class="volume-control">
+        <button class="volume-btn" id="volume-btn" onclick="game.toggleMute()" title="Toggle Sound">
+            🔊
+        </button>
+    </div>
+
+    <!-- Particles Container -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Welcome Screen -->
+    <div id="welcome-screen" class="screen active">
+        <div class="welcome-content">
+            <h1 class="game-title">🎮 Face Reading Detective 🎮</h1>
+            <p class="game-subtitle">Learn to read emotions by looking at faces!</p>
+            <div class="welcome-badges" id="welcome-badges"></div>
+            <button class="btn btn-primary btn-large" onclick="game.startGame()">
+                🚀 Start Game
+            </button>
+            <button class="btn btn-secondary" onclick="game.showProgress()">
+                📊 View Progress
+            </button>
+            <button class="btn btn-danger" onclick="game.resetProgress()">
+                🔄 Reset Progress
+            </button>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen">
+        <!-- Header -->
+        <div class="game-header">
+            <div class="stat-badge">
+                <span class="stat-label">Level</span>
+                <span class="stat-value" id="level-display">1</span>
+            </div>
+            <div class="stat-badge">
+                <span class="stat-label">Points</span>
+                <span class="stat-value" id="points-display">0</span>
+            </div>
+            <div class="stat-badge">
+                <span class="stat-label">Streak</span>
+                <span class="stat-value" id="streak-display">0 🔥</span>
+            </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+            <div class="progress-text" id="progress-text">0 / 50</div>
+        </div>
+
+        <!-- Badges Display -->
+        <div class="badges-display" id="badges-display"></div>
+
+        <!-- Face Display Area -->
+        <div class="face-container">
+            <div class="face-card">
+                <img id="face-image" src="" alt="Face" class="face-image">
+            </div>
+            <h2 class="question-text">What emotion is this person feeling?</h2>
+            
+            <!-- Voice Controls -->
+            <div class="voice-controls">
+                <button class="btn btn-voice" id="repeat-btn" onclick="game.repeatNarration()" title="Repeat Question">
+                    🔊 Repeat Question
+                </button>
+                <button class="btn btn-voice" id="skip-btn" onclick="game.skipNarration()" title="Skip Reading">
+                    ⏩ Skip Reading
+                </button>
+            </div>
+        </div>
+
+        <!-- Answer Buttons -->
+        <div class="answer-buttons" id="answer-buttons">
+            <!-- Buttons generated dynamically -->
+        </div>
+
+        <!-- Result Display -->
+        <div class="result-display" id="result-display">
+            <div class="result-icon" id="result-icon"></div>
+            <div class="result-text" id="result-text"></div>
+            <div class="result-details" id="result-details"></div>
+            <button class="btn btn-primary" id="next-button" onclick="game.nextRound()">
+                ➡️ Next Question
+            </button>
+        </div>
+
+        <!-- Back Button -->
+        <button class="btn btn-secondary btn-back" onclick="game.backToMenu()">
+            🏠 Back to Menu
+        </button>
+    </div>
+
+    <!-- Progress Screen -->
+    <div id="progress-screen" class="screen">
+        <div class="progress-content">
+            <h1>📊 Your Progress</h1>
+            <div class="progress-stats">
+                <div class="progress-stat-item">
+                    <span class="progress-stat-label">Current Level:</span>
+                    <span class="progress-stat-value" id="progress-level">1</span>
+                </div>
+                <div class="progress-stat-item">
+                    <span class="progress-stat-label">Total Points:</span>
+                    <span class="progress-stat-value" id="progress-points">0</span>
+                </div>
+                <div class="progress-stat-item">
+                    <span class="progress-stat-label">Current Streak:</span>
+                    <span class="progress-stat-value" id="progress-streak">0</span>
+                </div>
+            </div>
+
+            <h2>🏆 Your Badges</h2>
+            <div class="badges-collection" id="badges-collection">
+                <div class="badge-item locked">🔍 Emotion Explorer</div>
+                <div class="badge-item locked">🎯 Feeling Finder</div>
+                <div class="badge-item locked">🧠 Master Detective</div>
+            </div>
+
+            <h2>📈 Level Progress</h2>
+            <div class="level-progress-list">
+                <div class="level-progress-item" id="level1-progress">
+                    <span class="level-name">Level 1: Emotion Explorer</span>
+                    <span class="level-status">⏳ In Progress</span>
+                </div>
+                <div class="level-progress-item" id="level2-progress">
+                    <span class="level-name">Level 2: Feeling Finder</span>
+                    <span class="level-status">🔒 Locked</span>
+                </div>
+                <div class="level-progress-item" id="level3-progress">
+                    <span class="level-name">Level 3: Mind Reader</span>
+                    <span class="level-status">🔒 Locked</span>
+                </div>
+            </div>
+
+            <button class="btn btn-primary btn-large" onclick="game.backToMenu()">
+                🏠 Back to Menu
+            </button>
+        </div>
+    </div>
+
+    <!-- Badge Unlock Popup -->
+    <div class="popup-overlay" id="badge-popup">
+        <div class="popup-content badge-unlock">
+            <h1 class="popup-title">🎉 LEVEL COMPLETE! 🎉</h1>
+            <div class="badge-unlock-icon" id="badge-unlock-icon">🔍</div>
+            <h2 class="badge-unlock-text" id="badge-unlock-text">Badge Unlocked!</h2>
+            <p class="badge-unlock-desc" id="badge-unlock-desc"></p>
+            <button class="btn btn-primary btn-large" onclick="game.closeBadgePopup()">
+                🚀 Continue
+            </button>
+        </div>
+    </div>
+
+    <script src="game-gui.js"></script>
+</body>
+</html>
